@@ -1,0 +1,6 @@
+requirement_id,source,description,implementation_artifact,test_artifact,status,notes
+REQ-001,PRD v1.0 sec 3.2,{Brief description},src/path/to/file.cs,tests/unit/Test.cs,Implemented,{Optional note}
+REQ-002,GDPR Art 17,{Brief description},src/path/to/file.cs,tests/integration/Test.cs,In Progress,{Optional note}
+REQ-003,ASR-001,{Brief description},Not started,Not created,Pending,Blocked by REQ-001
+REQ-004,BDD feature domain-01,{Brief description},src/path/to/file.cs,tests/e2e/Test.cs,Verified,Ready for release
+REQ-005,Stakeholder interview,{Brief description},src/path/to/file.cs,tests/unit/Test.cs,Implemented,Deferred to v2

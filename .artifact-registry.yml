@@ -1,0 +1,182 @@
+# ============================================================================
+# ARTIFACT REGISTRY v1.0
+# ============================================================================
+# This registry defines ALL artifact types in the ecosystem.
+# Adding a new artifact requires ONLY adding a new entry here.
+# System auto-discovers validators and templates from paths below.
+# ============================================================================
+
+version: "1.0.0"
+last_updated: "2025-01-15"
+maintainer: "Ecosystem Engineering"
+
+# Standard references used across all artifacts
+standards:
+  adr: "https://adr.github.io/"
+  bdd: "https://cucumber.io/docs/gherkin/"
+  asr: "https://resources.sei.cmu.edu/asset_files/WhitePaper/2010_019_001_28870.pdf"
+  rtm: "https://www.iso.org/standard/72089.html"
+  threat_model: "https://www.microsoft.com/en-us/securityengineering/sdl/threatmodeling"
+  diagram: "https://c4model.com/"
+
+# ARTIFACT DEFINITIONS
+# Each artifact has: name, status, location, template, validator, constraints
+# ============================================================================
+
+artifacts:
+  # -------------------------------------------------------------------------
+  # 1. ARCHITECTURE DECISION RECORD (ADR)
+  # -------------------------------------------------------------------------
+  - name: adr
+    display_name: "Architecture Decision Record"
+    status: active
+    version: "1.0"
+    location: "docs/decisions/adr/"
+    naming_convention: "NNN-title-with-hyphens.md"
+    template: ".artifact-registry.d/adr/template.md"
+    validator: ".artifact-registry.d/adr/validator.js"
+    constraints:
+      min_sections: 4
+      max_sections: 7
+      max_size_kb: 2
+      max_per_domain: 3
+    required_fields:
+      - status
+      - context
+      - decision
+      - consequences
+    industry_standard: "Michael Nygard (2009) - https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+    
+  # -------------------------------------------------------------------------
+  # 2. BEHAVIOR-DRIVEN DEVELOPMENT (BDD) - Gherkin
+  # -------------------------------------------------------------------------
+  - name: bdd
+    display_name: "Behavior-Driven Development Feature"
+    status: active
+    version: "1.0"
+    location: "tests/bdd/features/"
+    naming_convention: "domain-NN-name.feature"
+    template: ".artifact-registry.d/bdd/template.feature"
+    validator: ".artifact-registry.d/bdd/validator.js"
+    constraints:
+      min_scenarios: 4
+      max_scenarios: 7
+      max_file_size_kb: 5
+      max_per_domain: 1
+    required_elements:
+      - feature_description
+      - background
+      - scenario
+      - given_when_then
+    industry_standard: "Cucumber Gherkin - https://cucumber.io/docs/gherkin/"
+    
+  # -------------------------------------------------------------------------
+  # 3. ARCHITECTURALLY SIGNIFICANT REQUIREMENT (ASR)
+  # -------------------------------------------------------------------------
+  - name: asr
+    display_name: "Architecturally Significant Requirement"
+    status: active
+    version: "1.0"
+    location: "docs/architecture/asr/"
+    naming_convention: "asr-NNN-name.md"
+    template: ".artifact-registry.d/asr/template.md"
+    validator: ".artifact-registry.d/asr/validator.js"
+    constraints:
+      min_sections: 4
+      max_sections: 6
+      max_size_kb: 1
+      max_per_domain: 5
+    required_fields:
+      - requirement_id
+      - description
+      - architectural_impact
+      - tradeoffs
+    industry_standard: "SEI Carnegie Mellon - https://resources.sei.cmu.edu/asset_files/WhitePaper/2010_019_001_28870.pdf"
+    
+  # -------------------------------------------------------------------------
+  # 4. REQUIREMENTS TRACEABILITY MATRIX (RTM)
+  # -------------------------------------------------------------------------
+  - name: rtm
+    display_name: "Requirements Traceability Matrix"
+    status: active
+    version: "1.0"
+    location: "docs/requirements/traceability/"
+    naming_convention: "rtm-domain-NN.csv"
+    template: ".artifact-registry.d/rtm/template.csv"
+    validator: ".artifact-registry.d/rtm/validator.js"
+    constraints:
+      min_columns: 4
+      max_columns: 7
+      max_rows: 50
+    required_columns:
+      - requirement_id
+      - source
+      - implementation_artifact
+      - test_artifact
+      - status
+    industry_standard: "ISO/IEC/IEEE 29148:2018 - https://www.iso.org/standard/72089.html"
+    
+  # -------------------------------------------------------------------------
+  # 5. THREAT MODEL (STRIDE)
+  # -------------------------------------------------------------------------
+  - name: threat-model
+    display_name: "STRIDE Threat Model"
+    status: active
+    version: "1.0"
+    location: "docs/security/threat-models/"
+    naming_convention: "stride-domain-NN.md"
+    template: ".artifact-registry.d/threat-model/template.md"
+    validator: ".artifact-registry.d/threat-model/validator.js"
+    constraints:
+      min_sections: 5
+      max_sections: 5
+      max_size_kb: 3
+      max_per_domain: 1
+    required_categories:
+      - Spoofing
+      - Tampering
+      - Repudiation
+      - Information Disclosure
+      - Denial of Service
+      - Elevation of Privilege
+    industry_standard: "Microsoft SDL STRIDE - https://www.microsoft.com/en-us/securityengineering/sdl/threatmodeling"
+    
+  # -------------------------------------------------------------------------
+  # 6. ARCHITECTURE DIAGRAM (C4 Model + Mermaid)
+  # -------------------------------------------------------------------------
+  - name: diagram
+    display_name: "C4 Architecture Diagram"
+    status: active
+    version: "1.0"
+    location: "docs/architecture/diagrams/"
+    naming_convention: "c4-level-X-name.md"
+    template: ".artifact-registry.d/diagram/template.md"
+    validator: ".artifact-registry.d/diagram/validator.js"
+    constraints:
+      min_diagrams: 1
+      max_diagrams: 4
+      max_size_kb: 10
+      allowed_levels:
+        - "Level 1: System Context"
+        - "Level 2: Container"
+        - "Level 3: Component"
+        - "Level 4: Code"
+    required_elements:
+      - title
+      - level
+      - mermaid_code
+      - description
+    industry_standard: "C4 Model by Simon Brown - https://c4model.com/"
+
+# ============================================================================
+# EXTENSIBILITY: Adding a new artifact
+# ============================================================================
+# To add a new artifact type (e.g., "event-storming"):
+#
+# 1. Create directory: mkdir -p .artifact-registry.d/event-storming
+# 2. Add template and validator to that directory
+# 3. Add a new entry to the 'artifacts' list above
+# 4. Run: ./scripts/validate.sh --register event-storming
+#
+# No other changes needed. System auto-discovers.
+# ============================================================================

@@ -1,0 +1,6 @@
+requirement_id,source,description,implementation_artifact,test_artifact,status,notes
+REQ-001,STRIDE-01,JWT must use HS256 algorithm,auth.js,test/auth.test.js,Implemented,Core requirement
+REQ-002,STRIDE-02,JWT secret must be 64+ random bytes,.env,test/config.test.js,Implemented,Loaded from env
+REQ-003,STRIDE-03,Token expiry must be 15 minutes,auth.js,test/expiry.test.js,Implemented,
+REQ-004,STRIDE-04,Rate limiting for auth endpoints,rate-limit.js,test/rate-limit.test.js,In Progress,Open item from threat model
+REQ-005,GUIDELINE,HTTPS only in production,server-config.js,test/security.test.js,Implemented,
